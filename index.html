@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ООО «ЦРС» — Центр реализации строительства</title>
+  <meta name="description" content="Офис в Челябинске. Промышленные объекты — по всей России. Монолит, фундаменты любой сложности, частные дома на металлокаркасе, заборы и ограждения." />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --ink:#06142a;
+      --text:#0b2142;
+      --muted:#64748b;
+      --line:rgba(6,20,42,.12);
+
+      --blue:#0c4aa3;
+      --blue2:#2aa7ff;
+      --blue3:#072f74;
+
+      --shadow: 0 18px 60px rgba(6,20,42,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 12% 0%, rgba(42,167,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 92% 10%, rgba(12,74,163,.14), transparent 58%),
+        linear-gradient(180deg, #fff, var(--bg));
+    }
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:22px}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      max-width:1200px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 22px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brandLogo{
+      width:44px;height:44px;border-radius:14px;
+      display:block;
+      object-fit:contain;
+      background:#fff;border:1px solid var(--line);
+      padding:6px;
+      box-shadow: 0 12px 28px rgba(6,20,42,.08);
+    }
+    .brandText b{display:block;font-size:14px;letter-spacing:.2px;color:var(--ink)}
+    .brandText span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    nav a{
+      text-decoration:none;color:var(--muted);
+      font-size:13px;padding:8px 10px;border-radius:12px;border:1px solid transparent;
+      transition:.15s background,.15s border,.15s color;
+    }
+    nav a:hover{color:var(--text);border-color:var(--line);background:rgba(12,74,163,.05)}
+
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn{
+      appearance:none;border:1px solid var(--line);
+      background:#fff;color:var(--text);
+      padding:10px 12px;border-radius:14px;
+      cursor:pointer;text-decoration:none;font-weight:900;
+      display:inline-flex;gap:8px;align-items:center;
+      transition:.15s transform,.15s box-shadow,.15s border;
+      box-shadow: 0 10px 26px rgba(6,20,42,.06);
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px);border-color: rgba(12,74,163,.25);box-shadow: 0 14px 34px rgba(6,20,42,.10)}
+    .btn.primary{
+      border:none;color:white;
+      background: linear-gradient(135deg, var(--blue3), var(--blue2));
+      box-shadow: 0 18px 55px rgba(12,74,163,.20);
+    }
+    .btn.ghost{background:rgba(12,74,163,.05)}
+
+    .hero{
+      display:grid;grid-template-columns: 1.15fr .85fr;gap:14px;
+      padding:18px 0 10px;
+      align-items:stretch;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .heroLeft{
+      overflow:hidden;
+      position:relative;
+      padding:0;
+      min-height:460px;
+      display:flex;
+    }
+    .heroImg{
+      
+      width:100%;height:100%;
+      object-fit:cover;
+      filter: saturate(1.05) contrast(1.03);
+    }
+    .heroOverlay{
+      
+      background:
+        linear-gradient(90deg, rgba(6,20,42,.86) 0%, rgba(6,20,42,.60) 55%, rgba(6,20,42,.25) 100%),
+        linear-gradient(180deg, rgba(6,20,42,.15), rgba(6,20,42,.10));
+    }
+    .heroContent{
+      position:relative;
+      padding:22px;
+      max-width:780px;
+    }
+    .badgeRow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:12px;color:rgba(255,255,255,.86);
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      padding:8px 10px;border-radius:999px;
+    }
+    h1{margin:0 0 10px;font-size:42px;line-height:1.06;color:#fff}
+    .lead{margin:0;color:rgba(255,255,255,.82);font-size:15px;line-height:1.65;max-width:70ch}
+    .ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+    .heroRight{padding:16px;display:flex;flex-direction:column;gap:12px}
+    .mini{
+      padding:14px;border-radius:16px;
+      background: linear-gradient(180deg, rgba(12,74,163,.05), rgba(42,167,255,.03));
+      border:1px solid rgba(12,74,163,.12);
+    }
+    .mini b{display:block;color:var(--ink);font-size:13px}
+    .mini p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+
+    section{margin:18px 0}
+    .secHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .secHead h2{margin:0;font-size:22px;color:var(--ink)}
+    .secHead p{margin:0;color:var(--muted);font-size:13px;max-width:80ch}
+
+    /* Переключатель (Пром/Частное) */
+    .seg{
+      display:flex;gap:8px;flex-wrap:wrap;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:6px;
+      box-shadow: 0 10px 26px rgba(6,20,42,.06);
+    }
+    .seg button{
+      border:none;background:transparent;
+      padding:10px 12px;border-radius:999px;
+      font-weight:950;cursor:pointer;
+      color:var(--muted);
+    }
+    .seg button.active{
+      color:white;
+      background: linear-gradient(135deg, var(--blue3), var(--blue2));
+      box-shadow: 0 12px 30px rgba(12,74,163,.18);
+    }
+
+    /* Карточки */
+    .grid4{display:grid;grid-template-columns: repeat(4, 1fr);gap:12px}
+    .tile{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow: 0 14px 36px rgba(6,20,42,.08);
+      overflow:hidden;
+      cursor:pointer;
+      transition:.15s transform,.15s box-shadow,.15s border;
+    }
+    .tile:hover{
+      transform: translateY(-2px);
+      border-color: rgba(12,74,163,.25);
+      box-shadow: 0 18px 46px rgba(6,20,42,.12);
+    }
+    .tileImg{width:100%;height:150px;object-fit:cover;display:block}
+    .tileBody{padding:14px}
+    .tileTitle{margin:0;font-weight:1000;color:var(--ink);font-size:15px}
+    .tileDesc{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+
+    /* Регламент запуска */
+    .regGrid{display:grid;grid-template-columns: repeat(3, 1fr);gap:12px}
+    .reg{padding:16px}
+    .reg b{display:block;color:var(--ink)}
+    .reg p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+
+    /* Модалка */
+    .modal{
+      position:fixed;inset:0;
+      background: rgba(6,20,42,.55);
+      display:none;
+      align-items:center;justify-content:center;
+      padding:16px;z-index:1000;
+    }
+    .modalCard{
+      width:min(920px, 100%);
+      background:#fff;border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow: 0 22px 70px rgba(6,20,42,.22);
+      padding:0;
+      overflow:hidden;
+    }
+    .modalTop{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+      padding:16px;
+      border-bottom:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(12,74,163,.04), rgba(255,255,255,0));
+    }
+    .modalKicker{
+      display:inline-block;font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      background: rgba(12,74,163,.04);
+      padding:6px 10px;border-radius:999px;
+    }
+    .modalTitle{margin:10px 0 0;color:var(--ink)}
+    .modalBody{padding:16px}
+    .modalImage{
+      width:100%;height:300px;object-fit:cover;
+      border-radius:16px;margin:12px 0;border:1px solid var(--line);
+      display:block;
+    }
+    .modalText{margin:0;color:var(--muted);line-height:1.65}
+    .modalList{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.65}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+
+    footer{padding:22px 0 46px;color:var(--muted);font-size:12px}
+
+    /* Плавающая кнопка Telegram */
+    .tgFloat{
+      position:fixed; right:16px; bottom:16px;
+      z-index:2000;
+      text-decoration:none;
+    }
+    .tgFloat .btn{border:none}
+
+    @media (max-width: 1100px){
+      .hero{grid-template-columns:1fr}
+      h1{font-size:36px}
+      nav{display:none}
+      .grid4{grid-template-columns: repeat(2, 1fr)}
+      .regGrid{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .grid4{grid-template-columns:1fr}
+      .tileImg{height:170px}
+      .tgFloat{right:12px;bottom:12px}
+    }
+  
+
+
+/* --- overrides: remove grey wash under header/hero --- */
+body{background:#fff !important;}
+main, .page, .wrap, .container{background:transparent !important;}
+.hero, .heroWrap, .heroGrid{background:transparent !important;}
+/* remove any large gradient blobs */
+.bg, .bgGlow, .glow, .backdrop, .overlay, .wash{display:none !important;}
+/* ensure sections are white */
+section{background:transparent !important;}
+.section{background:transparent !important;}
+/* if there is a big top gradient element */
+.topFade, .topfade, .topShade, .shade, .fog{display:none !important;}
+
+
+/* --- Hero caption (clean, no grey wash) --- */
+.heroMedia{position:relative;}
+.heroCaption{
+  position:absolute;
+  left:24px; right:24px;
+  bottom:24px;
+  max-width:720px;
+  padding:18px 18px 16px;
+  border-radius:18px;
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(219,227,238,.9);
+  box-shadow: 0 18px 40px rgba(15,23,42,.12);
+}
+.heroCaption h1{
+  margin:8px 0 8px;
+  font-size:34px;
+  line-height:1.08;
+  letter-spacing:-.2px;
+  color: var(--dark, #0f172a);
+}
+.heroCaption p{
+  margin:0;
+  color: rgba(15,23,42,.78);
+  font-size:14px;
+  line-height:1.45;
+}
+.heroKicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.18px;
+  color: rgba(15,23,42,.82);
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,.8);
+  border: 1px solid rgba(219,227,238,.9);
+}
+@media (max-width: 640px){
+  .heroCaption{left:14px;right:14px;bottom:14px;padding:14px 14px 12px;border-radius:16px;}
+  .heroCaption h1{font-size:24px;}
+  .heroCaption p{font-size:13px;}
+}
+
+</style>
+
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="ООО ЦРС — на главную">
+      <img class="brandLogo" src="logo-crs.jpg" alt="Логотип ООО ЦРС" onerror="this.style.display='none';" />
+      <div class="brandText">
+        <b>ООО «ЦРС»</b>
+        <span>Центр реализации строительства</span>
+      </div>
+    </a>
+
+    <nav aria-label="Навигация">
+      <a href="#scope">Направления</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#reglament">Регламент</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn" href="https://t.me/OOO_CRS" target="_blank" rel="noopener">Telegram-канал</a>
+      <a class="btn ghost" href="tel:+79080892274">📞 8 (908) 089-22-74</a>
+      <button class="btn primary js-open-form" data-topic="Заказать звонок">Заказать звонок</button>
+      <button class="btn js-open-form" data-topic="Консультация">Получить консультацию</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="card heroLeft">
+      <img class="heroImg" src="hero.jpg" alt="Промышленное строительство" onerror="this.style.display='none';" />
+      <div class="heroCaption">
+        <div class="heroKicker">ООО «ЦРС»</div>
+        <h1>Строительство промышленных и гражданских объектов</h1>
+        <p>Офис в Челябинске. По промышленным объектам работаем по всей России. Полный цикл: от фундамента до сдачи.</p>
+      </div>
+      <div class="heroOverlay"></div>
+
+      <div class="heroContent">
+        <div class="badgeRow">
+          <span class="badge">🏢 Офис — Челябинск</span>
+          <span class="badge">🇷🇺 Промышленные объекты — по всей России</span>
+          <span class="badge">👷 50+ специалистов в штате</span>
+        </div>
+
+        <h1>Промышленное и частное строительство с инженерным сопровождением</h1>
+        <p class="lead">
+          Офис компании расположен в Челябинске. По промышленным объектам работаем по всей России.
+          Выполняем монолитные работы, фундаменты любой сложности, строительство частных домов на металлокаркасе,
+          а также монтаж заборов и ограждений. Контроль качества и сроков — на каждом этапе.
+        </p>
+
+        <div class="ctaRow">
+          <button class="btn primary js-open-form" data-topic="Заявка с первого экрана">Оставить заявку</button>
+          <button class="btn" id="heroToScope">Перейти к направлениям</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card heroRight">
+      <div class="mini">
+        <b>Промышленное строительство</b>
+        <p>Организация работ, инженерное сопровождение, контроль качества и сроков на всех этапах.</p>
+      </div>
+      <div class="mini">
+        <b>Частные дома на металлокаркасе</b>
+        <p>
+          Возможны разные архитектурные стили: barnhouse, классика, хай-тек.
+          Силовой каркас: профильная труба со сварными соединениями.
+        </p>
+      </div>
+      <div class="mini">
+        <b>Фундаменты</b>
+        <p>Подбор решения по грунту и нагрузкам: подготовка основания, армирование, бетонирование, контроль качества.</p>
+      </div>
+      <div class="mini">
+        <b>Заборы и ограждения</b>
+        <p>Решения для частных и промышленных объектов: подбор конфигурации, монтаж, сдача работ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENTS -->
+  <section id="scope">
+    <div class="secHead">
+      <div>
+        <h2>Направления работ</h2>
+        <p>Выберите профиль работ для просмотра состава услуг и примеров.</p>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="Профили работ">
+        <button id="tabIndustrial" class="active" type="button">Промышленные объекты</button>
+        <button id="tabPrivate" type="button">Частное строительство</button>
+      </div>
+    </div>
+
+    <!-- INDUSTRIAL -->
+    <div id="industrialBlock">
+      <div class="grid4" id="industrialGrid"></div>
+    </div>
+
+    <!-- PRIVATE -->
+    <div id="privateBlock" style="display:none">
+      <div class="grid4" id="privateGrid"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="secHead">
+      <div>
+        <h2>Портфолио</h2>
+        <p>Примеры работ и типовые решения по ключевым направлениям.</p>
+      </div>
+    </div>
+
+    <div class="grid4" id="portfolioGrid"></div>
+  </section>
+
+  <!-- REGULATION -->
+  <section id="reglament">
+    <div class="secHead">
+      <div>
+        <h2>Регламент запуска проекта</h2>
+        <p>Структурированный порядок взаимодействия от первичного запроса до согласования следующего шага.</p>
+      </div>
+    </div>
+
+    <div class="regGrid">
+      <div class="card reg">
+        <b>1) Первичный запрос и исходные данные</b>
+        <p>Уточняем тип объекта, регион, сроки, объёмы и текущую документацию (ТЗ/проект/геология — при наличии).</p>
+      </div>
+      <div class="card reg">
+        <b>2) Техническая проработка</b>
+        <p>Фиксируем ключевые решения, этапность и состав работ для корректной оценки и планирования.</p>
+      </div>
+      <div class="card reg">
+        <b>3) Предварительная оценка и следующий шаг</b>
+        <p>Даем ориентир по срокам и этапам. Далее: выезд/обследование, смета/график и договор.</p>
+      </div>
+    </div>
+
+    <div class="ctaRow" style="margin-top:12px;">
+      <button class="btn primary js-open-form" data-topic="Заявка по регламенту запуска">Оставить заявку</button>
+      <button class="btn js-open-form" data-topic="Консультация по проекту">Получить консультацию</button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="secHead">
+      <div>
+        <h2>Контакты</h2>
+        <p>Офис: Челябинск. Промышленные объекты: вся Россия.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div>
+          <b style="color:var(--ink)">ООО «ЦРС»</b>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px;">Офис: Челябинск</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:2px;">Телефон: <a href="tel:+79080892274">8 (908) 089-22-74</a></div>
+          <div style="color:var(--muted);font-size:13px;margin-top:2px;">Telegram: <a href="https://t.me/Kobrawx" target="_blank" rel="noopener">t.me/Kobrawx</a></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary js-open-form" data-topic="Заявка из контактов">Оставить заявку</button>
+          <button class="btn js-open-form" data-topic="Консультация из контактов">Получить консультацию</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="card" style="padding:16px;">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div>
+          <b style="color:var(--ink)">ООО «ЦРС»</b>
+          <div>Центр реализации строительства • © <span id="year"></span></div>
+        </div>
+        <div>Офис — Челябинск • Промышленные объекты — РФ</div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Fixed Telegram button -->
+<a class="tgFloat" href="https://t.me/Kobrawx" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+  <span class="btn primary">Telegram</span>
+</a>
+
+<!-- MODAL: Google Form -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modalTop">
+      <div>
+        <div class="modalKicker" id="modalKicker">Заявка</div>
+        <h3 class="modalTitle" id="modalTitle">Оставить заявку</h3>
+      </div>
+      <button class="btn" id="closeModal">✕</button>
+    </div>
+
+    <div class="modalBody">
+      <p class="modalText" id="modalText" style="margin-top:0;">
+        Заполните форму, и мы свяжемся с вами в ближайшее время.
+      </p>
+
+      <img class="modalImage" id="modalImage" src="" alt="" style="display:none;" />
+
+      <div class="divider"></div>
+
+      <iframe
+        id="leadFormFrame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLScLtRTR1fN2qFyZBRzDhjVYCdNh9ZPKpCb0Hn2woQ3nf_2ngg/viewform?embedded=true"
+        width="100%"
+        height="520"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        style="border:none;border-radius:14px;"
+        loading="lazy"
+        title="Форма заявки">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ====== ДАННЫЕ (карточки) ======
+  // Картинки должны лежать рядом с index.html в той же папке (имена совпадают).
+  const INDUSTRIAL = [
+    {
+      id:"geodesy",
+      kicker:"Промышленное строительство",
+      title:"Геодезические услуги",
+      desc:"Исполнительная съёмка, разбивка осей, контроль геометрии и отметок на объекте.",
+      img:"industrial_geodesy.jpg"
+    },
+    {
+      id:"mono",
+      kicker:"Промышленное строительство",
+      title:"Монолитные работы",
+      desc:"Ж/б каркасы, перекрытия, стены, колонны. Организация и контроль выполнения.",
+      img:"industrial_monolith.jpg"
+    },
+    {
+      id:"found_ind",
+      kicker:"Промышленное строительство",
+      title:"Фундаменты (пром)",
+      desc:"Плита/лента/сваи — по грунту и нагрузкам. Технология и контроль качества.",
+      img:"industrial_foundation.jpg"
+    },
+    {
+      id:"smr",
+      kicker:"Промышленное строительство",
+      title:"СМР и организация работ",
+      desc:"Комплексное выполнение строительно-монтажных работ по всей России.",
+      img:"industrial_smr.jpg"
+    },
+    {
+      id:"fence_ind",
+      kicker:"Промышленное строительство",
+      title:"Ограждения объекта",
+      desc:"Ограждения периметра и зон доступа. Подбор решения и монтаж.",
+      img:"industrial_fence.jpg"
+    }
+  ];
+
+  const PRIVATE = [
+    {
+      id:"house",
+      kicker:"Частное строительство",
+      title:"Частные дома на металлокаркасе",
+      desc:"Архитектурные стили: barnhouse, классика, хай-тек. Каркас: профильная труба, сварные соединения.",
+      img:"private_house.jpg"
+    },
+    {
+      id:"found_priv",
+      kicker:"Частное строительство",
+      title:"Фундамент (частный дом)",
+      desc:"Подбор решения под участок и грунт: подготовка основания, армирование, бетонирование.",
+      img:"private_foundation.jpg"
+    },
+    {
+      id:"fence_priv",
+      kicker:"Частное строительство",
+      title:"Заборы и ограждения (частные)",
+      desc:"Подбор конфигурации и материалов. Монтаж и сдача работ.",
+      img:"private_fence.jpg"
+    }
+  ];
+
+  const PORTFOLIO = [
+    { id:"pf_mono",  kicker:"Портфолио", title:"Промышленный монолит", desc:"Пример монолитных работ на промышленном объекте.", img:"portfolio_monolith.jpg" },
+    { id:"pf_found", kicker:"Портфолио", title:"Фундаменты", desc:"Пример выполнения фундаментов: армирование, опалубка, бетонирование.", img:"portfolio_foundation.jpg" },
+    { id:"pf_house", kicker:"Портфолио", title:"Частный дом на металлокаркасе", desc:"Пример архитектурного решения и реализации.", img:"portfolio_house.jpg" },
+    { id:"pf_fence", kicker:"Портфолио", title:"Заборы и ограждения", desc:"Пример ограждений для участка/объекта.", img:"portfolio_fence.jpg" }
+  ];
+
+  // ====== РЕНДЕР ======
+  const industrialGrid = document.getElementById("industrialGrid");
+  const privateGrid = document.getElementById("privateGrid");
+  const portfolioGrid = document.getElementById("portfolioGrid");
+
+  function renderTiles(list, mount){
+    mount.innerHTML = list.map(s => `
+      <div class="tile" data-id="${s.id}" role="button" tabindex="0" aria-label="Открыть форму заявки: ${s.title}">
+        <img class="tileImg" src="${s.img}" alt="${s.title}" onerror="this.style.display='none';">
+        <div class="tileBody">
+          <h3 class="tileTitle">${s.title}</h3>
+          <p class="tileDesc">${s.desc}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderTiles(INDUSTRIAL, industrialGrid);
+  renderTiles(PRIVATE, privateGrid);
+  renderTiles(PORTFOLIO, portfolioGrid);
+
+  // ====== ТАБЫ ======
+  const tabIndustrial = document.getElementById("tabIndustrial");
+  const tabPrivate = document.getElementById("tabPrivate");
+  const industrialBlock = document.getElementById("industrialBlock");
+  const privateBlock = document.getElementById("privateBlock");
+
+  tabIndustrial.onclick = () => {
+    tabIndustrial.classList.add("active");
+    tabPrivate.classList.remove("active");
+    industrialBlock.style.display = "block";
+    privateBlock.style.display = "none";
+  };
+  tabPrivate.onclick = () => {
+    tabPrivate.classList.add("active");
+    tabIndustrial.classList.remove("active");
+    privateBlock.style.display = "block";
+    industrialBlock.style.display = "none";
+  };
+
+  // ====== МОДАЛКА: ОТКРЫТИЕ ФОРМЫ ======
+  const modal = document.getElementById("modal");
+  const closeModalBtn = document.getElementById("closeModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalKicker = document.getElementById("modalKicker");
+  const modalText = document.getElementById("modalText");
+  const modalImage = document.getElementById("modalImage");
+
+  function openForm(topic){
+    modalKicker.textContent = "Заявка";
+    modalTitle.textContent = "Оставить заявку";
+    modalText.textContent = topic ? `Тема обращения: ${topic}. Заполните форму, и мы свяжемся с вами в ближайшее время.` : "Заполните форму, и мы свяжемся с вами в ближайшее время.";
+
+    // Картинку в модалке держим выключенной (можно включить позже)
+    modalImage.style.display = "none";
+    modalImage.src = "";
+    modalImage.alt = "";
+
+    modal.style.display = "flex";
+    modal.setAttribute("aria-hidden","false");
+  }
+
+  function closeModal(){
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden","true");
+  }
+
+  // Кнопки: открыть форму
+  document.querySelectorAll(".js-open-form").forEach(btn=>{
+    btn.addEventListener("click", ()=> openForm(btn.dataset.topic || ""));
+  });
+
+  // Клики по карточкам: открывают форму с темой
+  const ALL = [...INDUSTRIAL, ...PRIVATE, ...PORTFOLIO];
+  function tileClickHandler(e){
+    const tile = e.target.closest(".tile");
+    if(!tile) return;
+    const item = ALL.find(x=> x.id === tile.dataset.id);
+    openForm(item ? item.title : "");
+  }
+  industrialGrid.addEventListener("click", tileClickHandler);
+  privateGrid.addEventListener("click", tileClickHandler);
+  portfolioGrid.addEventListener("click", tileClickHandler);
+
+  closeModalBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e)=>{ if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+  // Плавная прокрутка
+  document.getElementById("heroToScope").onclick = ()=> {
+    document.getElementById("scope").scrollIntoView({behavior:"smooth"});
+  };
+</script>
+</body>
+</html>
